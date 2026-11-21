@@ -1,0 +1,20 @@
+-- 11/22/2026 | 2:31 AM (UTC+03:00)
+-- https://www.roblox.com/games/129437813830973/
+
+local remote = game:GetService("ReplicatedStorage"):FindFirstChild("ClientEnvironment")
+
+for _, func in next, getgc(false) do
+    if typeof(func) == "function" and not isourclosure(func) then
+        local ok, ups = pcall(debug.getupvalues, func)
+        if ok and type(ups) == "table" then
+            for _, v in next, ups do
+                if v == remote then
+                    pcall(hookfunction, func, newcclosure(function() return end))
+                    break
+                end
+            end
+        end
+    end
+end
+
+warn("done")
