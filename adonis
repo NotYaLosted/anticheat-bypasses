@@ -1,0 +1,30 @@
+-- 11/22/2026 | 2:05 AM (UTC+03:00)
+
+local Players = game:GetService("Players")
+
+local target = nil
+
+if filtergc then
+    local ok, res = pcall(function()
+        return filtergc("table", { Keys = { "Detected", "RLocked" } }, true)
+    end)
+    if ok and typeof(res) == "table" then
+        target = res
+    end
+end
+
+if not target then
+    warn("table not found")
+    return
+end
+
+local detected = rawget(target, "Detected")
+if typeof(detected) == "function" and not isourclosure(detected) then
+    hookfunction(detected, newcclosure(function(...)
+        return true
+    end))
+end
+
+warn("done")
+
+-- After execution the client might freeze for 10–30 seconds, this is normal.
