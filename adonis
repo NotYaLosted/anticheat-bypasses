@@ -4,14 +4,13 @@ local Players = game:GetService("Players")
 
 local target = nil
 
-if filtergc then
-    local ok, res = pcall(function()
-        return filtergc("table", { Keys = { "Detected", "RLocked" } }, true)
-    end)
-    if ok and typeof(res) == "table" then
-        target = res
-    end
+local ok, res = pcall(function()
+    return filtergc("table", { Keys = { "Detected", "RLocked" } }, true)
+end)
+if ok and typeof(res) == "table" then
+    target = res
 end
+
 
 if not target then
     warn("table not found")
