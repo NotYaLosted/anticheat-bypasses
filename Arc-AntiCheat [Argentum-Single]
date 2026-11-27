@@ -13,8 +13,4 @@ local _, state = debug.getupvalue(invoke, 2)
 
 rawset(mt, "__call", state.original)
 
-if was_readonly then
-    setreadonly(mt, true)
-end
-
 print("success")
