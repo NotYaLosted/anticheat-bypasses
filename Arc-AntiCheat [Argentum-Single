@@ -1,0 +1,20 @@
+-- ArcAntiCheat, Family: Argentum | T1Lx1
+-- 11/28/2026 | 1:33 AM (UTC+03:00)
+
+local arc = ArcFunction.new(function() end)
+
+local mt = getrawmetatable(arc)
+local was_readonly = isreadonly(mt)
+setreadonly(mt, false)
+
+local call = rawget(mt, "__call")
+local _, invoke = debug.getupvalue(call, 1)
+local _, state = debug.getupvalue(invoke, 2)
+
+rawset(mt, "__call", state.original)
+
+if was_readonly then
+    setreadonly(mt, true)
+end
+
+print("success")
